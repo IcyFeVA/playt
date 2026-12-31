@@ -29,7 +29,7 @@ void app::configure(QGuiApplication &app)
     app.setOrganizationName(QStringLiteral("playt")); // Settings need one.
     app.setApplicationDisplayName(QStringLiteral("Playt"));
     app.setApplicationVersion(QStringLiteral("0.1.0"));
-    app.setDesktopFileName(QStringLiteral("playt"));
+    app.setDesktopFileName(QStringLiteral("io.github.icyfeva.Playt"));
     // Qt refuses images above 256 MB decoded, which large photos exceed.
     QImageReader::setAllocationLimit(2048);
     QFontDatabase::addApplicationFont(

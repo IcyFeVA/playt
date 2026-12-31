@@ -18,7 +18,7 @@ class TestPlayt : public QObject
     QQuickWindow *win = nullptr;
     MpvPlayer *player = nullptr;
 
-    QString path(const char *name) const { return QStringLiteral(MEDIA_DIR "/") + QString::fromLatin1(name); }
+    QString path(const char *name) const { return qEnvironmentVariable("PLAYT_MEDIA", QStringLiteral(MEDIA_DIR)) + '/' + QString::fromLatin1(name); }
 
     void open(const char *name)
     {

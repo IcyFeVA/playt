@@ -77,7 +77,8 @@ public:
             {"video-timing-offset", "0"}, // Qt paces the frames.
         };
         for (const auto &[name, value] : options) {
-            if (const int error = mpv_set_option_string(handle, name, value); error < 0)
+            if (const int error = mpv_set_option_string(handle, name, value);
+                error < 0 && error != MPV_ERROR_OPTION_NOT_FOUND) // mpv builds without Lua lack ytdl.
                 qWarning("mpv option %s: %s", name, mpv_error_string(error));
         }
         // For tests and debugging, e.g. PLAYT_MPV_OPTIONS="ao=null;log-file=/tmp/mpv.log".

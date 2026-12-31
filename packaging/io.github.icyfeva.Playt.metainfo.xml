@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.icyfeva.Playt</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Playt</name>
+  <summary>Play videos and view images</summary>
+  <developer id="io.github.icyfeva">
+    <name>IcyFeVA</name>
+  </developer>
+  <description>
+    <p>Playt is a lightweight video player that also opens images. The window wraps the picture, and the controls leave when you stop moving.</p>
+    <ul>
+      <li>Loop a whole video, or drag two brackets on the timeline to loop just a part</li>
+      <li>Scroll to move through a video, or to zoom an image</li>
+      <li>Step through a video frame by frame</li>
+      <li>Pick up long videos where you left off</li>
+      <li>Choose subtitles and audio tracks</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.icyfeva.Playt.desktop</launchable>
+  <url type="homepage">https://github.com/IcyFeVA/playt</url>
+  <url type="bugtracker">https://github.com/IcyFeVA/playt/issues</url>
+  <url type="vcs-browser">https://github.com/IcyFeVA/playt</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/IcyFeVA/playt/main/docs/screenshot.png</image>
+      <caption>Looping two seconds of a video</caption>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffcf33</color>
+    <color type="primary" scheme_preference="dark">#1c2b27</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <releases>
+    <release version="0.1.0" date="2026-12-31">
+      <description>
+        <p>First version.</p>
+      </description>
+    </release>
+  </releases>
+</component>

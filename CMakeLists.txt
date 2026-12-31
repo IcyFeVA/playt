@@ -51,8 +51,10 @@ target_link_libraries(playt PRIVATE playt_core playt_coreplugin)
 
 install(TARGETS playt RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 if(UNIX AND NOT APPLE)
-  install(FILES packaging/playt.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-  install(FILES packaging/playt.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+  set(PLAYT_ID io.github.icyfeva.Playt)
+  install(FILES packaging/${PLAYT_ID}.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+  install(FILES packaging/${PLAYT_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+  install(FILES packaging/${PLAYT_ID}.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 endif()
 
 option(PLAYT_TESTS "Build the tests" ON)

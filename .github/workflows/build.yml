@@ -23,4 +23,4 @@ jobs:
       - run: ./build/playt --version
         env:
           QT_QPA_PLATFORM: offscreen
-      - run: desktop-file-validate packaging/playt.desktop
+      - run: desktop-file-validate packaging/io.github.icyfeva.Playt.desktop

@@ -33,6 +33,20 @@ A lightweight video player for Linux that also opens images. Built with Qt Quick
 | `Ctrl+O`, or drop a file | Open |
 | `Q` | Quit |
 
+## Flatpak
+
+Includes everything needed to play common formats, on any distribution:
+
+    flatpak install --user flathub org.flatpak.Builder
+    flatpak run org.flatpak.Builder --user --install --install-deps-from=flathub --force-clean \
+      --state-dir=build/flatpak-state --repo=build/flatpak-repo build/flatpak packaging/io.github.icyfeva.Playt.yml
+    flatpak run io.github.icyfeva.Playt
+
+To share it as a single file:
+
+    flatpak build-bundle build/flatpak-repo build/Playt.flatpak io.github.icyfeva.Playt stable \
+      --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo
+
 ## Build
 
 On Fedora:
