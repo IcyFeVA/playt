@@ -1,0 +1,55 @@
+# Playt
+
+A lightweight video player for Linux that also opens images. Built with Qt Quick and libmpv.
+
+- **Loop is built in.** Press `L` to loop the video. Drag the yellow brackets on the timeline to loop just a part.
+- **Scrolling a video does nothing.** No surprise seeking or volume jumps. On images, it zooms.
+- **The picture comes first.** The window wraps the video, and the controls leave when you stop moving.
+
+## Keys
+
+| Video | |
+|---|---|
+| `Space` or click | Play or pause |
+| `L` | Loop on or off |
+| `I` / `O` | Start / end the loop here |
+| `X` | Loop the whole video again |
+| `←` / `→` | Back / forward 5 seconds |
+| `,` / `.` | Previous / next frame |
+| `↑` / `↓`, `M` | Volume, mute |
+
+| Image | |
+|---|---|
+| Scroll, pinch, `+` / `-` | Zoom |
+| Drag, two fingers | Pan |
+| `0` / `1` | Fit / actual size |
+
+| Everywhere | |
+|---|---|
+| `F` or double-click | Full screen |
+| `Ctrl+O`, or drop a file | Open |
+| `Q` | Quit |
+
+## Build
+
+On Fedora:
+
+    sudo dnf install cmake ninja-build gcc-c++ qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg-devel mpv-devel
+    cmake -B build -G Ninja && cmake --build build
+    ./build/playt video.mp4
+
+Extra formats: `kf6-kimageformats` adds AVIF, HEIC, JPEG XL and others. H.264 and HEVC need the FFmpeg from RPM Fusion.
+
+Install for your user, including the app menu entry:
+
+    cmake --install build --prefix ~/.local
+
+## Test
+
+    ctest --test-dir build -j3 --output-on-failure
+
+The tests drive the real app in an invisible Wayland session. They need `ffmpeg` and `kwin_wayland`.
+
+## License
+
+GPL-3.0-or-later. The bundled Hanken Grotesk font is under the SIL Open Font License.
