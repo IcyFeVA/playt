@@ -2,6 +2,8 @@
 
 A lightweight video player for Linux that also opens images. Built with Qt Quick and libmpv.
 
+![Playt looping two seconds of a video, with yellow brackets marking the range on the timeline](docs/screenshot.png)
+
 - **Loop is built in.** Press `L` to loop the video. Drag the yellow brackets on the timeline to loop just a part.
 - **Scrolling a video does nothing.** No surprise seeking or volume jumps. On images, it zooms.
 - **The picture comes first.** The window wraps the video, and the controls leave when you stop moving.

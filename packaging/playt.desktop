@@ -6,6 +6,6 @@ Comment=Play videos and view images
 Exec=playt %u
 Icon=playt
 Terminal=false
-Categories=AudioVideo;Video;Player;Graphics;Viewer;
+Categories=AudioVideo;Video;Player;
 Keywords=video;player;movie;image;photo;viewer;loop;
 MimeType=video/mp4;video/mpeg;video/x-msvideo;video/vnd.avi;video/x-matroska;video/matroska;video/webm;video/quicktime;video/x-ms-wmv;video/x-flv;video/ogg;video/mp2t;video/3gpp;video/x-m4v;video/x-ogm+ogg;video/x-theora+ogg;video/dv;video/vnd.rn-realvideo;image/jpeg;image/png;image/gif;image/webp;image/avif;image/heif;image/heic;image/jxl;image/bmp;image/tiff;image/svg+xml;image/x-tga;image/vnd.microsoft.icon;image/qoi;
