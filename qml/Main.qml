@@ -32,6 +32,7 @@ Window {
             return
         }
         remember()
+        settle.stop()
         toast.hide()
         tracks.open = false
         current = url
@@ -131,7 +132,7 @@ Window {
         }
 
         // Click plays, double-click goes full screen, drag moves the window (or
-        // the image, once zoomed). The wheel does nothing here, on purpose.
+        // the image, once zoomed).
         MouseArea {
             id: surface
             property point origin
@@ -172,6 +173,24 @@ Window {
                     win.toggleFullscreen()
             }
         }
+
+        // Scrolling moves through the video, a hundredth of it per tick. Fast
+        // ticks outrun the player, so they add up here instead.
+        WheelHandler {
+            id: wheel
+            property real target: 0
+            enabled: win.mode === "video" && player.loaded && !tracks.open && !videoBar.busy
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            onWheel: event => {
+                const from = settle.running ? target : player.position
+                const step = event.angleDelta.y / 120 * player.duration / 100
+                target = Math.max(0, Math.min(player.duration - 0.1, from + step))
+                settle.restart()
+                player.seek(target)
+                chrome.poke()
+            }
+        }
+        Timer { id: settle; interval: 400 }
 
         EmptyState {
             anchors.fill: parent

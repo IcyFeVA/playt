@@ -43,11 +43,11 @@ class TestPlayt : public QObject
         win->grabWindow().save(folder + '/' + name + ".png");
     }
 
-    void wheel(QPoint p, int delta)
+    void wheel(QPoint p, int delta, int wait = 150)
     {
         QWheelEvent e(p, win->mapToGlobal(p), {}, {0, delta}, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
         QCoreApplication::sendEvent(win, &e);
-        QTest::qWait(150);
+        QTest::qWait(wait);
     }
 
 private slots:
@@ -111,19 +111,31 @@ private slots:
         QTRY_VERIFY(player->position() > 5);
     }
 
-    void scrollingVideoDoesNothing()
+    void scrollingSeeksByHundredths()
     {
-        openVideo("clip.mp4");
+        openVideo("long.mkv"); // 200 s, so 2 s per tick.
         player->setPaused(true);
-        QTRY_VERIFY(player->paused());
-        QTest::qWait(200);
-        const double position = player->position(), volume = player->volume();
-        wheel({600, 300}, 120);
-        wheel({600, 300}, -360);
-        wheel({600, win->height() - 30}, 240);
-        wheel({win->width() - 110, win->height() - 30}, -240);
-        QCOMPARE(player->position(), position);
+        player->seek(100);
+        const auto isAt = [&](double seconds) { return qAbs(player->position() - seconds) < 0.15; };
+        QTRY_VERIFY(isAt(100));
+        const QPoint middle(win->width() / 2, 150);
+        wheel(middle, 120);
+        QTRY_VERIFY(isAt(102));
+        QTest::qWait(500);
+        wheel(middle, -240);
+        QTRY_VERIFY(isAt(98));
+        QTest::qWait(500);
+        for (int i = 0; i < 10; ++i) // Quick ticks all count.
+            wheel(middle, 120, 5);
+        QTRY_VERIFY2(isAt(118), qPrintable(QString::number(player->position())));
+        QTest::qWait(500);
+        const double volume = player->volume();
+        wheel({win->width() - 110, win->height() - 30}, 120); // Same over the controls.
+        QTRY_VERIFY(isAt(120));
         QCOMPARE(player->volume(), volume);
+        QTest::qWait(500);
+        wheel(middle, -120 * 200); // Stops at the start.
+        QTRY_VERIFY(isAt(0));
         QVERIFY(player->paused());
     }
 

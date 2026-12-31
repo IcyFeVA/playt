@@ -13,6 +13,6 @@ function(playt_test name)
   set_tests_properties(${name} PROPERTIES TIMEOUT 60 FIXTURES_REQUIRED media)
 endfunction()
 playt_test(playback playsFormats windowWrapsVideo picturesActuallyRender clickPausesAndKeysWork
-  scrollingVideoDoesNothing controlsGetOutOfTheWay)
+  scrollingSeeksByHundredths controlsGetOutOfTheWay)
 playt_test(loop loopsWholeVideo loopsRangeFromKeys loopsRangeEndingAtTheEnd draggingBracketsSetsRange gifIsALoopingVideo)
 playt_test(images-and-files showsImages wheelZoomsImageAtPointer resumesLongVideos rejectsBrokenFiles)

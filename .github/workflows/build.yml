@@ -16,7 +16,7 @@ jobs:
         run: >-
           dnf install -y --setopt=install_weak_deps=False git cmake ninja-build gcc-c++
           qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg-devel mpv-devel desktop-file-utils
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       # The tests need a compositor and a GPU, so they run locally for now.
       - run: cmake -B build -G Ninja
       - run: cmake --build build

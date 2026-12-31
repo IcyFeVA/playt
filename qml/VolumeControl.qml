@@ -1,6 +1,7 @@
 import QtQuick
 
-// The slider slides out on hover. Deliberately deaf to the scroll wheel.
+// The slider slides out on hover. Scrolling over it still seeks, like everywhere
+// else on a video: the wheel means one thing.
 Item {
     id: root
     required property MpvPlayer player
