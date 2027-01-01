@@ -33,9 +33,15 @@ A lightweight video player for Linux that also opens images. Built with Qt Quick
 | `Ctrl+O`, or drop a file | Open |
 | `Q` | Quit |
 
-## Flatpak
+## Install
 
-Includes everything needed to play common formats, on any distribution:
+Download `Playt.flatpak` from the [latest release](https://github.com/IcyFeVA/playt/releases/latest), then:
+
+    flatpak install --user Playt.flatpak
+
+It includes everything needed to play common formats, on any distribution with Flatpak.
+
+## Build the Flatpak
 
     flatpak install --user flathub org.flatpak.Builder
     flatpak run org.flatpak.Builder --user --install --install-deps-from=flathub --force-clean \
